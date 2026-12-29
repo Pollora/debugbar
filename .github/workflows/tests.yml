@@ -110,6 +110,9 @@ jobs:
             -e 's/^# DB_USERNAME=.*/DB_USERNAME=db/' \
             -e 's/^# DB_PASSWORD=.*/DB_PASSWORD=db/' \
             .env
+          # laravel-debugbar 4.4.6 no longer counts an IPv4-mapped LAN address (the runner reaches DDEV through one) as local, so the
+          # stored requests and the Doctor answer 403 by default. The suite opens the storage on purpose, as the controller's message says.
+          echo 'DEBUGBAR_OPEN_STORAGE=true' >> .env
           # Templates are chosen from the tags of their repository: api.github.com allows 60 anonymous requests an hour for each address, which runners share
           printf '\nMODULES_GITHUB_TOKEN=%s\n' "$MODULES_GITHUB_TOKEN" >> .env
 
